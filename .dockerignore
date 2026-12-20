@@ -1,0 +1,7 @@
+.git
+README.md
+deploy.sh
+render.yaml
+Dockerfile
+.dockerignore
+*.tar.gz
