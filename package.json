@@ -1,0 +1,13 @@
+{
+  "name": "linzhiyuan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "林知远个人作品集 · Node.js 动态服务",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

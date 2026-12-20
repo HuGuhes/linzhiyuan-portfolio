@@ -1,6 +1,6 @@
-# 个人作品集 · 服务器安装包
+# 个人作品集 · 动态服务器安装包
 
-纯静态站点（HTML + CSS + JS），无需构建、无后端依赖，可直接部署到任意 Linux 服务器。
+基于 Node.js 的动态 Web 服务：前端页面 + 真实后端进程 + 动态 API，可部署到 Render 或任意 Linux 服务器。零第三方依赖，仅用 Node 内置模块。
 
 ## 目录结构
 
@@ -10,21 +10,33 @@ portfolio/
 ├── assets/
 │   ├── css/style.css       # 样式
 │   └── js/main.js          # 交互脚本
+├── server.js               # Node.js 动态服务（静态托管 + API）
+├── package.json            # Node 项目清单（npm start）
+├── render.yaml             # Render Blueprint 配置（动态 Web Service）
 ├── deploy.sh               # 一键部署脚本（Nginx / Python 两种模式）
-├── render.yaml             # Render Blueprint 配置（platform 一键部署）
 └── README.md               # 本文档
 ```
 
-## 零、部署到 Render（最省事，免费域名）
+## 动态 API
 
-Render 提供免费静态站点托管，自动分配 `*.onrender.com` 域名并启用 HTTPS，无需自己准备服务器。
+| 端点 | 说明 |
+|------|------|
+| `GET /api/health` | 健康检查，返回运行状态与运行时长（Render 健康检查用） |
+| `GET /api/info` | 服务器信息：Node 版本、平台、主机名、环境、uptime |
+| `GET /api/visits` | 访问计数（进程内内存计数，每次调用 +1） |
 
-1. 把本目录提交到一个 Git 仓库（GitHub / GitLab），确保 `render.yaml` 在仓库根目录。
+## 零、部署到 Render（动态 Web Service，免费域名）
+
+Render 提供免费 Web Service，自动分配 `*.onrender.com` 域名并启用 HTTPS。本项目的 `render.yaml` 已按动态服务配置（`runtime: node` + `startCommand: npm start`）。
+
+1. 把本目录提交到 Git 仓库（本项目已推送至 `https://github.com/HuGuhes/linzhiyuan-portfolio`）。
 2. 登录 [Render Dashboard](https://dashboard.render.com/) → **New → Blueprint** → 连接该仓库。
-3. Render 会自动读取 `render.yaml` 并创建静态站点 `linzhiyuan-portfolio`，点击 **Deploy Blueprint**。
-4. 部署完成后获得访问地址：`https://linzhiyuan-portfolio.onrender.com`（若名字被占用，Render 会自动加后缀）。
+3. Render 读取 `render.yaml` 创建动态 Web Service `linzhiyuan-portfolio`，点击 **Deploy Blueprint**。
+4. 部署完成后访问：`https://linzhiyuan-portfolio.onrender.com`（名字被占用则自动加后缀）。验证动态接口：`https://linzhiyuan-portfolio.onrender.com/api/info`。
 
-站点为纯静态、使用 hash 锚点导航，`render.yaml` 已配置 SPA rewrite，刷新任意路径不会 404。如需自定义域名，在站点 Settings → Custom Domains 添加并按提示配置 DNS（Hobby 免费含 2 个自定义域名）。
+> 注意：Render 免费 Web Service 在 15 分钟无流量后会休眠，首个请求需约 1 分钟唤醒。如需常驻可升级付费套餐（$7/月起）或改用付费静态方案。
+
+如需自定义域名，在站点 Settings → Custom Domains 添加并按提示配置 DNS（Hobby 免费含 2 个自定义域名）。
 
 > 以下内容适用于部署到自己的服务器；用 Render 时无需关心。
 
